@@ -5,6 +5,28 @@ All notable changes to Continuum are recorded here. The format follows
 [Semantic Versioning](https://semver.org/). Pre-1.0, the `/v1` API contract
 (`continuum contract`) is the compatibility promise, not the binary version.
 
+## [0.1.0-alpha.4] — 2026-11-29
+
+macOS binaries are signed with a Developer ID and notarized by Apple. Releases
+are now built on the maintainer's Mac by `scripts/release.sh`, in the same
+archive layout as before. Built with Go 1.26.11, which carries the fix for
+GO-2026-6859.
+
+### Added
+
+- **Protocol 1.5 read-only repository and GitHub reads.** `hello.capabilities`
+  advertises `session_git_v1`, `github_inbox_v1` and `session_pr_v1`: Git
+  status for a session's recorded directory, a GitHub inbox and item view, and
+  a session's pull request, all through the user's own `gh` login. The client
+  never names a path; every read has a deadline and an output cap, and none of
+  them changes a session's lifecycle state.
+
+### Fixed
+
+- `jsonwire` keeps raw ACP payload bytes on Go 1.27, so byte-exact ACP frames
+  (`TestO4CheckerFullFidelity`) pass on Go 1.27.
+- `go.mod` requires Go 1.26.11 for GO-2026-6859 (net/http server crash).
+
 ## [0.1.0-alpha.3] — 2026-10-22
 
 Rebuilt with Go 1.26.10 after the eMudhra CA compromise (Go 1.26.10 and 1.27.3

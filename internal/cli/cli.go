@@ -35,7 +35,7 @@ import (
 )
 
 // Version may be stamped with the source revision by local artifact builds.
-var Version = "0.1.0-alpha.3"
+var Version = "0.1.0-alpha.4"
 
 type credentialKey struct{}
 
