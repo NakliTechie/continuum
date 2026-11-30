@@ -5,6 +5,17 @@ All notable changes to Continuum are recorded here. The format follows
 [Semantic Versioning](https://semver.org/). Pre-1.0, the `/v1` API contract
 (`continuum contract`) is the compatibility promise, not the binary version.
 
+## [0.1.0-alpha.5] — 2026-11-30
+
+Dependencies upgraded to their latest versions, and built with Go 1.27.4.
+`govulncheck` reports no vulnerabilities, before and after. No source change.
+
+### Changed
+
+- github.com/coder/websocket 1.8.14 → 1.8.15; charmbracelet/x/vt moves to its
+  first tagged release, 0.1.0; charmbracelet/x/ansi 0.11.7 → 0.12.0;
+  golang.org/x/sys 0.45.0 → 0.50.0.
+
 ## [0.1.0-alpha.4] — 2026-11-29
 
 macOS binaries are signed with a Developer ID and notarized by Apple. Releases
